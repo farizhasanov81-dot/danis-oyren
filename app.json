@@ -1,0 +1,38 @@
+{
+  "expo": {
+    "name": "Danış və Öyrən",
+    "slug": "danis-oyren",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#F0F9FF"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "Tətbiq yalnız real-time nitq məşqi üçün mikrofondan istifadə edir. Səsiniz heç bir yerdə saxlanılmır."
+      }
+    },
+    "android": {
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.INTERNET"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "name": "Danış və Öyrən — Azərbaycan dili məşqçisi",
+      "lang": "az",
+      "backgroundColor": "#F0F9FF"
+    },
+    "plugins": [
+      [
+        "expo-av",
+        {
+          "microphonePermission": "Tətbiq yalnız real-time nitq məşqi üçün mikrofondan istifadə edir. Səsiniz heç bir yerdə saxlanılmır."
+        }
+      ]
+    ]
+  }
+}
