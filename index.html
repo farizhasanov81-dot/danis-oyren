@@ -1,0 +1,3253 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Danış və Öyrən — Azərbaycan dili məşqçisi</title>
+  <style>
+    :root {
+      --bg: #F0F9FF;
+      --surface: #FFFFFF;
+      --surface-soft: #E0F2FE;
+      --primary: #0284C7;
+      --primary-dark: #0369A1;
+      --secondary: #10B981;
+      --secondary-soft: #D1FAE5;
+      --accent: #F59E0B;
+      --accent-soft: #FEF3C7;
+      --purple: #7C3AED;
+      --purple-soft: #F5F3FF;
+      --coral: #F97316;
+      --coral-soft: #FFEDD5;
+      --danger: #DC2626;
+      --danger-soft: #FEE2E2;
+      --text: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --border: #CBD5E1;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-sm: 14px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(180deg, #E0F2FE 0%, #F0F9FF 45%, #F8FAFC 100%);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      min-height: 100vh;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 14px 36px;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 4px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--primary-dark);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.96);
+    }
+
+    .screen {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero {
+      text-align: center;
+      padding: 14px 8px 8px;
+    }
+
+    .hero-emoji {
+      font-size: 52px;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(28px, 6vw, 38px);
+      font-weight: 900;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 10px auto 0;
+      max-width: 520px;
+      font-size: 17px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 18px 0 10px;
+      color: var(--text);
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .level-card {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 18px;
+      border-radius: var(--radius-lg);
+      border: 2px solid transparent;
+      background: var(--surface);
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .level-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .level-card:active {
+      transform: scale(0.985);
+    }
+
+    .level-asan { background: #ECFDF5; border-color: #6EE7B7; }
+    .level-orta { background: #F0F9FF; border-color: #7DD3FC; }
+    .level-cetin { background: #F5F3FF; border-color: #C4B5FD; }
+
+    .level-emoji {
+      font-size: 38px;
+      flex-shrink: 0;
+    }
+
+    .level-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .level-name {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .level-asan .level-name { color: #059669; }
+    .level-orta .level-name { color: #0369A1; }
+    .level-cetin .level-name { color: #6D28D9; }
+
+    .level-desc {
+      margin: 3px 0 0;
+      font-size: 15px;
+      color: var(--text-secondary);
+    }
+
+    .go-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 22px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .level-asan .go-circle { background: #10B981; }
+    .level-orta .go-circle { background: #0284C7; }
+    .level-cetin .go-circle { background: #7C3AED; }
+
+    .topic-card {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px;
+      border-radius: var(--radius-lg);
+      border: 1.5px solid #E2E8F0;
+      background: var(--surface);
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.14s ease;
+    }
+
+    .topic-card:active {
+      transform: scale(0.985);
+    }
+
+    .topic-emoji {
+      font-size: 40px;
+      flex-shrink: 0;
+    }
+
+    .topic-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .topic-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .topic-sub {
+      margin: 3px 0 0;
+      font-size: 15px;
+      color: var(--text-secondary);
+    }
+
+    .topic-meta {
+      margin-top: 6px;
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--surface-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .play-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--primary-dark);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .row-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .star-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-soft);
+      border: 1.5px solid #FCD34D;
+      color: #92400E;
+      font-weight: 800;
+      font-size: 16px;
+      padding: 7px 14px;
+      border-radius: 999px;
+    }
+
+    .level-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      border: 1.5px solid transparent;
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #10B981, #0284C7);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .progress-label {
+      margin: 8px 0 14px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .prompt-card {
+      background: var(--surface);
+      border: 2px solid #BAE6FD;
+      border-radius: 26px;
+      padding: 24px 20px;
+      box-shadow: 0 8px 24px rgba(2, 132, 199, 0.08);
+      text-align: center;
+    }
+
+    .prompt-text {
+      margin: 0;
+      font-size: clamp(23px, 5vw, 29px);
+      line-height: 1.38;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .hint-text {
+      margin: 12px 0 0;
+      font-size: 15px;
+      line-height: 1.45;
+      color: var(--text-secondary);
+      background: #F8FAFC;
+      padding: 10px 14px;
+      border-radius: 14px;
+      display: inline-block;
+    }
+
+    .listen-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+      padding: 12px 24px;
+      border-radius: var(--radius-md);
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-primary:active { transform: scale(0.97); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-soft {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid #7DD3FC;
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-green {
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 20px;
+      border-radius: var(--radius-md);
+      border: none;
+      background: var(--secondary);
+      color: #fff;
+      font-size: 19px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mic-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 18px 0 8px;
+    }
+
+    .mic-btn {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(2, 132, 199, 0.34);
+      transition: transform 0.14s ease, background 0.15s ease;
+    }
+
+    .mic-btn.recording {
+      background: var(--danger);
+      animation: pulse 1.1s infinite ease-in-out;
+      box-shadow: 0 10px 28px rgba(220, 38, 38, 0.38);
+    }
+
+    .mic-btn.processing {
+      background: var(--text-muted);
+      cursor: wait;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .mic-label {
+      margin-top: 12px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+      text-align: center;
+    }
+
+    .mic-sublabel {
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .type-box {
+      width: 100%;
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1.5px solid #E2E8F0;
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .type-input {
+      flex: 1;
+      min-width: 180px;
+      min-height: 44px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 16px;
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    .type-input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .error-box {
+      margin-top: 12px;
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #FCA5A5;
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .error-box.show { display: block; }
+
+    .feedback-card {
+      margin-top: 14px;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      border: 2px solid #E2E8F0;
+      box-shadow: var(--shadow);
+    }
+
+    .feedback-great { background: var(--secondary-soft); border-color: #6EE7B7; }
+    .feedback-good { background: var(--accent-soft); border-color: #FCD34D; }
+    .feedback-try_again { background: var(--coral-soft); border-color: #FDBA74; }
+
+    .fb-header {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .fb-stars {
+      font-size: 32px;
+      line-height: 1.1;
+    }
+
+    .fb-encouragement {
+      margin: 6px 0 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .fb-box {
+      background: #fff;
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .fb-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .fb-value {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 3px;
+    }
+
+    .fb-correction {
+      border: 1.5px solid #FDBA74;
+    }
+
+    .fb-correction .fb-label { color: #C2410C; }
+    .fb-correction .fb-value { color: #9A3412; font-size: 18px; }
+
+    .fb-tips {
+      margin: 6px 0 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .fb-actions {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .fb-actions button {
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .summary-card {
+      background: var(--accent-soft);
+      border: 2px solid #FCD34D;
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      text-align: center;
+      margin: 14px 0 18px;
+    }
+
+    .summary-stars {
+      font-size: 32px;
+      font-weight: 900;
+      color: #92400E;
+    }
+
+    .summary-msg {
+      margin: 8px 0 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .record-item {
+      background: var(--surface);
+      border: 1.5px solid #E2E8F0;
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .record-q { font-weight: 800; font-size: 15px; color: var(--text); }
+    .record-a { font-size: 14px; color: var(--text-secondary); margin-top: 4px; }
+    .record-s { margin-top: 4px; font-size: 16px; }
+
+    .privacy-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--secondary-soft);
+      color: #065F46;
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.4;
+      margin-top: 10px;
+    }
+
+    .celebration {
+      position: fixed;
+      top: 24%;
+      left: 50%;
+      transform: translateX(-50%) scale(0.4);
+      background: rgba(255, 255, 255, 0.97);
+      border: 2.5px solid #FCD34D;
+      border-radius: 28px;
+      padding: 18px 30px;
+      text-align: center;
+      box-shadow: 0 16px 40px rgba(245, 158, 11, 0.35);
+      pointer-events: none;
+      opacity: 0;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+      z-index: 100;
+    }
+
+    .celebration.show {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+
+    .celebration-emoji { font-size: 44px; }
+    .celebration-text { font-size: 22px; font-weight: 900; color: #B45309; margin-top: 4px; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.48);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 120;
+    }
+
+    .modal-backdrop.show { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal h2 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .modal p {
+      margin: 0 0 14px;
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+
+    .field input {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 16px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0F172A;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 150;
+    }
+
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand" id="btnHomeBrand" role="button" tabindex="0">
+        <span>🎧</span>
+        <span>Danış və Öyrən</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="btnMute" type="button" title="Səs effektləri">🔊</button>
+        <button class="icon-btn" id="btnSettings" type="button">⚙️ API</button>
+      </div>
+    </header>
+
+    <!-- HOME SCREEN -->
+    <section class="screen active" id="screenHome">
+      <div class="hero">
+        <div class="hero-emoji">🎧🗣️</div>
+        <h1>Danış və Öyrən</h1>
+        <p>Azərbaycan dilində yavaş, aydın və motivasiyaedici gündəlik danışıq məşqi!</p>
+      </div>
+
+      <div class="section-title">Çətinlik səviyyəsini seç:</div>
+      <div class="stack" id="levelList"></div>
+
+      <div class="privacy-badge">
+        <span>🛡️</span>
+        <span>Məxfilik qorunur: səs yazın yalnız real-time emal edilir, heç bir serverdə və ya cihazda saxlanılmır.</span>
+      </div>
+    </section>
+
+    <!-- TOPICS SCREEN -->
+    <section class="screen" id="screenTopics">
+      <div class="row-between">
+        <button class="back-btn" id="btnBackToHome" type="button">← Səviyyələrə qayıt</button>
+      </div>
+      <div id="topicLevelBadge" class="level-pill"></div>
+      <h2 class="section-title" style="margin-top:4px;font-size:25px;">Hansı mövzuda söhbət edək?</h2>
+      <div class="stack" id="topicList"></div>
+    </section>
+
+    <!-- DIALOGUE SCREEN -->
+    <section class="screen" id="screenDialogue">
+      <div class="row-between">
+        <button class="back-btn" id="btnBackToTopics" type="button">← Mövzular</button>
+        <div class="star-pill" id="liveStars">⭐ 0</div>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill" style="width: 33%;"></div>
+      </div>
+      <div class="progress-label" id="progressLabel"></div>
+
+      <div class="prompt-card">
+        <p class="prompt-text" id="promptText"></p>
+        <div class="hint-text" id="hintText"></div>
+        <div class="listen-row">
+          <button class="btn-primary" id="btnListen" type="button">🔊 Dinlə</button>
+          <button class="btn-soft" id="btnListenSlow" type="button">🐢 Daha yavaş</button>
+        </div>
+        <div id="voiceStatus" style="margin-top:10px;font-size:12px;font-weight:700;color:#64748B;"></div>
+      </div>
+
+      <div class="error-box" id="errorBox"></div>
+
+      <div id="micSection">
+        <div class="mic-area">
+          <button class="mic-btn" id="btnMic" type="button" aria-label="Mikrofon">🎤</button>
+          <div class="mic-label" id="micLabel">Danışmaq üçün toxun</div>
+          <div class="mic-sublabel" id="micSublabel">Sakit yerdə, yavaş və aydın danış.</div>
+        </div>
+
+        <form class="type-box" id="typeForm">
+          <input
+            type="text"
+            class="type-input"
+            id="typeInput"
+            placeholder="Və ya cavabını bura yaz..."
+            autocomplete="off"
+          />
+          <button class="btn-primary" style="min-height:44px;padding:8px 18px;font-size:15px;" type="submit">Yoxla</button>
+        </form>
+      </div>
+
+      <div id="feedbackSection" style="display:none;"></div>
+
+      <div class="privacy-badge">
+        <span>🛡️</span>
+        <span>Məxfilik qorunur: səs yazın yalnız real-time emal edilir, heç bir yerdə saxlanılmır.</span>
+      </div>
+    </section>
+
+    <!-- SUMMARY SCREEN -->
+    <section class="screen" id="screenSummary">
+      <div class="hero" style="padding-bottom:0;">
+        <div class="hero-emoji">🎉👏🌟</div>
+        <h1>Sessiya tamamlandı!</h1>
+        <p id="summaryTopicName" style="color:var(--primary-dark);font-weight:800;"></p>
+      </div>
+
+      <div class="summary-card">
+        <div class="summary-stars" id="summaryStars"></div>
+        <p class="summary-msg" id="summaryMsg"></p>
+      </div>
+
+      <div class="stack" id="summaryList" style="margin-bottom:18px;"></div>
+
+      <div class="stack">
+        <button class="btn-outline" id="btnReplayTopic" type="button" style="min-height:52px;font-size:17px;border-color:var(--primary);color:var(--primary-dark);">
+          🔁 Bu mövzunu yenə məşq et
+        </button>
+        <button class="btn-primary" id="btnNewTopic" type="button" style="width:100%;min-height:54px;font-size:18px;">
+          ✨ Başqa mövzu seç
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- CELEBRATION OVERLAY -->
+  <div class="celebration" id="celebrationOverlay">
+    <div class="celebration-emoji" id="celebrationEmoji">👏⭐🎉</div>
+    <div class="celebration-text" id="celebrationText">+3 ulduz!</div>
+  </div>
+
+  <!-- API SETTINGS MODAL (Yalnız cari sessiya üçün RAM-da) -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal">
+      <h2>⚙️ Google Cloud API (İstəyə bağlı)</h2>
+      <p>
+        Boş qoyduqda tətbiq avtomatik olaraq brauzerin daxili <strong>Web Speech API</strong> (Azərbaycan dili) səs mühərriki ilə işləyir.
+        Açar yazsanız, onlar yalnız bu sessiya ərzində RAM-da saxlanılır, heç yerə göndərilmir.
+      </p>
+      <div class="field">
+        <label for="inputSttKey">Google Cloud Speech-to-Text API açarı (az-AZ)</label>
+        <input id="inputSttKey" type="password" placeholder="AIza..." autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="inputTtsKey">Google Cloud Text-to-Speech API açarı (az-AZ)</label>
+        <input id="inputTtsKey" type="password" placeholder="AIza..." autocomplete="off" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-outline" id="btnCloseSettings" type="button">Bağla</button>
+        <button class="btn-primary" id="btnSaveSettings" type="button" style="min-height:46px;padding:8px 18px;font-size:15px;">Yadda saxla</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var LEVEL_META = {
+        asan: { label: 'Asan', emoji: '🌱', desc: 'Qısa cümlələr, çox yavaş temp', rate: 0.72, bg: '#ECFDF5', border: '#6EE7B7', text: '#059669' },
+        orta: { label: 'Orta', emoji: '⭐', desc: 'Gündəlik dialoqlar, yavaş temp', rate: 0.78, bg: '#F0F9FF', border: '#7DD3FC', text: '#0369A1' },
+        cetin: { label: 'Çətin', emoji: '🚀', desc: 'Daha uzun cavablar, aydın temp', rate: 0.85, bg: '#F5F3FF', border: '#C4B5FD', text: '#6D28D9' }
+      };
+
+      var DIALOGUE_TOPICS = [
+  {
+    "id": "asan-salam",
+    "title": "Salamlaşma və hal-əhval",
+    "subtitle": "Qısa və aydın gündəlik salamlaşma",
+    "emoji": "👋",
+    "level": "asan",
+    "steps": [
+      {
+        "id": "as-1",
+        "promptText": "Salam! Necəsən?",
+        "hint": "Məsələn: “Salam, yaxşıyam.”",
+        "expectedResponses": [
+          "salam yaxşıyam",
+          "yaxşıyam",
+          "çox yaxşıyam",
+          "sağ ol yaxşıyam"
+        ],
+        "suggestedCorrection": "Salam, mən yaxşıyam.",
+        "keywords": [
+          "salam",
+          "yaxşı",
+          "yaxşıyam",
+          "əla"
+        ]
+      },
+      {
+        "id": "as-2",
+        "promptText": "Adın nədir?",
+        "hint": "Məsələn: “Mənim adım Əlidir.”",
+        "expectedResponses": [
+          "mənim adım",
+          "adım",
+          "mən"
+        ],
+        "suggestedCorrection": "Mənim adım [adın].",
+        "keywords": [
+          "adım",
+          "mənim",
+          "mən"
+        ]
+      },
+      {
+        "id": "as-3",
+        "promptText": "Neçə yaşın var?",
+        "hint": "Məsələn: “Mənim on üç yaşım var.”",
+        "expectedResponses": [
+          "on üç yaşım var",
+          "on iki yaşım var",
+          "yaşım var",
+          "13 yaşım var"
+        ],
+        "suggestedCorrection": "Mənim on üç yaşım var.",
+        "keywords": [
+          "yaşım",
+          "var",
+          "on",
+          "üç",
+          "13",
+          "12",
+          "14"
+        ]
+      },
+      {
+        "id": "as-4",
+        "promptText": "Bu gün kefin necədir?",
+        "hint": "Məsələn: “Bu gün kefim əladır.”",
+        "expectedResponses": [
+          "kefim əladır",
+          "bu gün kefim yaxşıdır",
+          "kefim yaxşıdır",
+          "yaxşıdır"
+        ],
+        "suggestedCorrection": "Bu gün kefim yaxşıdır.",
+        "keywords": [
+          "kefim",
+          "yaxşı",
+          "yaxşıdır",
+          "əla",
+          "əladır"
+        ]
+      },
+      {
+        "id": "as-5",
+        "promptText": "Sənə xoş gün arzulayıram. Sağ ol!",
+        "hint": "Məsələn: “Çox sağ ol!”",
+        "expectedResponses": [
+          "sağ ol",
+          "çox sağ ol",
+          "təşəkkür edirəm",
+          "sənə də sağ ol"
+        ],
+        "suggestedCorrection": "Çox sağ ol, sənə də xoş gün!",
+        "keywords": [
+          "sağ",
+          "təşəkkür"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "asan-aile",
+    "title": "Mənim ailəm",
+    "subtitle": "Ev və ailə haqqında qısa suallar",
+    "emoji": "🏠",
+    "level": "asan",
+    "steps": [
+      {
+        "id": "aa-1",
+        "promptText": "Evdə kimlə yaşayırsan?",
+        "hint": "Məsələn: “Anam və atamla yaşayıram.”",
+        "expectedResponses": [
+          "anam və atamla yaşayıram",
+          "ailəmlə yaşayıram",
+          "anamla yaşayıram"
+        ],
+        "suggestedCorrection": "Mən ailəmlə yaşayıram.",
+        "keywords": [
+          "anam",
+          "atam",
+          "ailə",
+          "ailəmlə",
+          "bacım",
+          "qardaşım",
+          "yaşayıram"
+        ]
+      },
+      {
+        "id": "aa-2",
+        "promptText": "Bacın və ya qardaşın var?",
+        "hint": "Məsələn: “Bəli, bir qardaşım var” və ya “Xeyr, yoxdur.”",
+        "expectedResponses": [
+          "bəli var",
+          "bəli qardaşım var",
+          "bəli bacım var",
+          "xeyr yoxdur"
+        ],
+        "suggestedCorrection": "Bəli, mənim bir qardaşım var.",
+        "keywords": [
+          "bəli",
+          "xeyr",
+          "yox",
+          "yoxdur",
+          "bacı",
+          "bacım",
+          "qardaş",
+          "qardaşım",
+          "var"
+        ]
+      },
+      {
+        "id": "aa-3",
+        "promptText": "Sevdiyin yemək nədir?",
+        "hint": "Məsələn: “Mən plov xoşlayıram.”",
+        "expectedResponses": [
+          "mən plov xoşlayıram",
+          "dolma xoşlayıram",
+          "pizza xoşlayıram",
+          "şorba xoşlayıram"
+        ],
+        "suggestedCorrection": "Mən plov xoşlayıram.",
+        "keywords": [
+          "xoşlayıram",
+          "sevirəm",
+          "plov",
+          "dolma",
+          "pizza",
+          "şorba",
+          "dönər",
+          "yemək"
+        ]
+      },
+      {
+        "id": "aa-4",
+        "promptText": "Səhər yeməyində nə yeyirsən?",
+        "hint": "Məsələn: “Çörək, pendir və çay içirəm.”",
+        "expectedResponses": [
+          "çörək və pendir yeyirəm",
+          "yumurta yeyirəm",
+          "çay içirəm",
+          "süd içirəm"
+        ],
+        "suggestedCorrection": "Səhər yeməyində pendir və çörək yeyirəm.",
+        "keywords": [
+          "çörək",
+          "pendir",
+          "yumurta",
+          "çay",
+          "süd",
+          "yeyirəm",
+          "içirəm",
+          "yağ",
+          "bal"
+        ]
+      },
+      {
+        "id": "aa-5",
+        "promptText": "Axşam evdə nə edirsən?",
+        "hint": "Məsələn: “Dərs oxuyuram.”",
+        "expectedResponses": [
+          "dərs oxuyuram",
+          "kitab oxuyuram",
+          "oyun oynayıram",
+          "dincəlirəm"
+        ],
+        "suggestedCorrection": "Axşam evdə dərs oxuyuram.",
+        "keywords": [
+          "dərs",
+          "oxuyuram",
+          "kitab",
+          "oyun",
+          "oynayıram",
+          "film",
+          "dincəlirəm"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "asan-ev",
+    "title": "Mənim otağım və rənglər",
+    "subtitle": "Gündəlik əşyalar və rəng adları",
+    "emoji": "🎨",
+    "level": "asan",
+    "steps": [
+      {
+        "id": "ae-1",
+        "promptText": "Ən çox hansı rəngi sevirsən?",
+        "hint": "Məsələn: “Mən göy rəngi sevirəm.”",
+        "expectedResponses": [
+          "göy rəngi sevirəm",
+          "mavi rəngi sevirəm",
+          "yaşıl rəngi sevirəm",
+          "qırmızı rəngi sevirəm"
+        ],
+        "suggestedCorrection": "Mən göy rəngi sevirəm.",
+        "keywords": [
+          "göy",
+          "mavi",
+          "yaşıl",
+          "qırmızı",
+          "sarı",
+          "qara",
+          "ağ",
+          "rəng",
+          "rəngi",
+          "sevirəm"
+        ]
+      },
+      {
+        "id": "ae-2",
+        "promptText": "Otağında stol var?",
+        "hint": "Məsələn: “Bəli, otağımda stol var.”",
+        "expectedResponses": [
+          "bəli otağımda stol var",
+          "bəli var",
+          "xeyr yoxdur"
+        ],
+        "suggestedCorrection": "Bəli, mənim otağımda stol var.",
+        "keywords": [
+          "bəli",
+          "xeyr",
+          "stol",
+          "otağım",
+          "otağımda",
+          "var",
+          "yoxdur"
+        ]
+      },
+      {
+        "id": "ae-3",
+        "promptText": "Çantan hansı rəngdədir?",
+        "hint": "Məsələn: “Çantam qara rəngdədir.”",
+        "expectedResponses": [
+          "çantam qara rəngdədir",
+          "çantam göy rəngdədir",
+          "qara rəngdədir",
+          "yaşıldır"
+        ],
+        "suggestedCorrection": "Mənim çantam qara rəngdədir.",
+        "keywords": [
+          "çanta",
+          "çantam",
+          "qara",
+          "göy",
+          "mavi",
+          "yaşıl",
+          "qırmızı",
+          "ağ",
+          "boz",
+          "rəngdədir"
+        ]
+      },
+      {
+        "id": "ae-4",
+        "promptText": "Ev heyvanın var?",
+        "hint": "Məsələn: “Bəli, pişiyim var” və ya “Xeyr, yoxdur.”",
+        "expectedResponses": [
+          "bəli pişiyim var",
+          "bəli itim var",
+          "xeyr ev heyvanım yoxdur",
+          "xeyr yoxdur"
+        ],
+        "suggestedCorrection": "Xeyr, ev heyvanım yoxdur.",
+        "keywords": [
+          "bəli",
+          "xeyr",
+          "yox",
+          "yoxdur",
+          "pişik",
+          "pişiyim",
+          "it",
+          "itim",
+          "quş",
+          "balıq",
+          "heyvan"
+        ]
+      },
+      {
+        "id": "ae-5",
+        "promptText": "Bu gün səninlə kim oynadı?",
+        "hint": "Məsələn: “Dostumla oynadım” və ya “Qardaşımla oynadım.”",
+        "expectedResponses": [
+          "dostumla oynadım",
+          "qardaşımla oynadım",
+          "bacımla oynadım",
+          "tək oynadım"
+        ],
+        "suggestedCorrection": "Bu gün dostumla oynadım.",
+        "keywords": [
+          "dostumla",
+          "qardaşımla",
+          "bacımla",
+          "tək",
+          "oynadım"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "asan-hava",
+    "title": "Hava və günlər",
+    "subtitle": "Həftənin günləri və hava şəraiti",
+    "emoji": "🌤️",
+    "level": "asan",
+    "steps": [
+      {
+        "id": "ah-1",
+        "promptText": "Bu gün hava necədir?",
+        "hint": "Məsələn: “Bu gün hava günəşlidir.”",
+        "expectedResponses": [
+          "bu gün hava günəşlidir",
+          "hava istidir",
+          "hava soyuqdur",
+          "hava buludludur"
+        ],
+        "suggestedCorrection": "Bu gün hava günəşlidir.",
+        "keywords": [
+          "hava",
+          "günəşli",
+          "günəşlidir",
+          "isti",
+          "istidir",
+          "soyuq",
+          "soyuqdur",
+          "buludlu",
+          "yağışlı",
+          "küləkli"
+        ]
+      },
+      {
+        "id": "ah-2",
+        "promptText": "Bu gün həftənin hansı günüdür?",
+        "hint": "Məsələn: “Bu gün bazar günüdür.”",
+        "expectedResponses": [
+          "bazar ertəsi",
+          "çərşənbə",
+          "cümə",
+          "şənbə",
+          "bazar günüdür"
+        ],
+        "suggestedCorrection": "Bu gün bazar günüdür.",
+        "keywords": [
+          "bazar",
+          "ertəsi",
+          "çərşənbə",
+          "axşamı",
+          "cümə",
+          "şənbə",
+          "günü",
+          "günüdür"
+        ]
+      },
+      {
+        "id": "ah-3",
+        "promptText": "Ən çox hansı fəsli sevirsən?",
+        "hint": "Məsələn: “Mən yay fəslini sevirəm.”",
+        "expectedResponses": [
+          "yay fəslini sevirəm",
+          "yaz fəslini sevirəm",
+          "payızı sevirəm",
+          "qışı sevirəm"
+        ],
+        "suggestedCorrection": "Mən yay fəslini sevirəm.",
+        "keywords": [
+          "yay",
+          "yaz",
+          "payız",
+          "qış",
+          "fəsil",
+          "fəsli",
+          "fəslini",
+          "sevirəm"
+        ]
+      },
+      {
+        "id": "ah-4",
+        "promptText": "Səhər saat neçədə oyanırsan?",
+        "hint": "Məsələn: “Səhər saat yeddidə oyanıram.”",
+        "expectedResponses": [
+          "saat yeddidə oyanıram",
+          "saat səkkizdə oyanıram",
+          "saat doqquzda oyanıram"
+        ],
+        "suggestedCorrection": "Mən səhər saat yeddidə oyanıram.",
+        "keywords": [
+          "saat",
+          "oyan",
+          "oyanıram",
+          "altı",
+          "yeddi",
+          "yeddidə",
+          "səkkiz",
+          "doqquz",
+          "7",
+          "8",
+          "9"
+        ]
+      },
+      {
+        "id": "ah-5",
+        "promptText": "Su içmək istəyirsən?",
+        "hint": "Məsələn: “Bəli, zəhmət olmasa.”",
+        "expectedResponses": [
+          "bəli istəyirəm",
+          "bəli zəhmət olmasa",
+          "xeyr istəmirəm",
+          "yox sağ ol"
+        ],
+        "suggestedCorrection": "Bəli, zəhmət olmasa, su istəyirəm.",
+        "keywords": [
+          "bəli",
+          "xeyr",
+          "yox",
+          "istəyirəm",
+          "istəmirəm",
+          "su",
+          "sağ"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "orta-mekteb",
+    "title": "Məktəb və dərslər",
+    "subtitle": "7-ci sinif həyatı və sevimli fənlər",
+    "emoji": "🎒",
+    "level": "orta",
+    "steps": [
+      {
+        "id": "om-1",
+        "promptText": "Bu gün məktəbdə neçə dərsin oldu?",
+        "hint": "Məsələn: “Bu gün beş dərsim oldu.”",
+        "expectedResponses": [
+          "bu gün beş dərsim oldu",
+          "altı dərsim oldu",
+          "dörd dərsim oldu"
+        ],
+        "suggestedCorrection": "Bu gün məktəbdə beş dərsim oldu.",
+        "keywords": [
+          "dərsim",
+          "dərs",
+          "oldu",
+          "üç",
+          "dörd",
+          "beş",
+          "altı",
+          "yeddi",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ]
+      },
+      {
+        "id": "om-2",
+        "promptText": "Ən çox hansı fənni sevirsən?",
+        "hint": "Məsələn: “Mən riyaziyyatı çox sevirəm.”",
+        "expectedResponses": [
+          "mən riyaziyyatı sevirəm",
+          "azərbaycan dilini sevirəm",
+          "ingilis dilini sevirəm",
+          "informatikanı sevirəm"
+        ],
+        "suggestedCorrection": "Mən ən çox riyaziyyat fənnini sevirəm.",
+        "keywords": [
+          "sevirəm",
+          "xoşlayıram",
+          "riyaziyyat",
+          "riyaziyyatı",
+          "dil",
+          "tarix",
+          "biologiya",
+          "fizika",
+          "coğrafiya",
+          "informatika",
+          "idman",
+          "rəsm"
+        ]
+      },
+      {
+        "id": "om-3",
+        "promptText": "Tənəffüsdə dostlarınla nə edirsən?",
+        "hint": "Məsələn: “Dostlarımla söhbət edirəm.”",
+        "expectedResponses": [
+          "dostlarımla söhbət edirəm",
+          "yemək yeyirik",
+          "həyətdə gəzirik",
+          "oyun oynayırıq"
+        ],
+        "suggestedCorrection": "Tənəffüsdə dostlarımla söhbət edirəm.",
+        "keywords": [
+          "dost",
+          "dostlarımla",
+          "söhbət",
+          "yemək",
+          "gəz",
+          "gəzirik",
+          "oyna",
+          "oynayırıq"
+        ]
+      },
+      {
+        "id": "om-4",
+        "promptText": "Ev tapşırıqlarını saat neçədə edirsən?",
+        "hint": "Məsələn: “Məktəbdən sonra edirəm.”",
+        "expectedResponses": [
+          "saat dörddə edirəm",
+          "saat beşdə edirəm",
+          "axşam edirəm",
+          "məktəbdən sonra edirəm"
+        ],
+        "suggestedCorrection": "Ev tapşırıqlarımı məktəbdən sonra edirəm.",
+        "keywords": [
+          "saat",
+          "edirəm",
+          "axşam",
+          "sonra",
+          "tapşırıq",
+          "məktəbdən"
+        ]
+      },
+      {
+        "id": "om-5",
+        "promptText": "Sənin sinfində neçə şagird var?",
+        "hint": "Məsələn: “Sinifimizdə iyirmi beş şagird var.”",
+        "expectedResponses": [
+          "iyirmi şagird var",
+          "iyirmi beş şagird var",
+          "otuz şagird var"
+        ],
+        "suggestedCorrection": "Bizim sinifdə iyirmi beş şagird var.",
+        "keywords": [
+          "şagird",
+          "var",
+          "sinif",
+          "sinifimizdə",
+          "iyirmi",
+          "otuz",
+          "beş",
+          "20",
+          "25",
+          "30"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "orta-hobbi",
+    "title": "Hobbi və boş vaxt",
+    "subtitle": "İdman, musiqi və maraqlı məşğuliyyətlər",
+    "emoji": "⚽",
+    "level": "orta",
+    "steps": [
+      {
+        "id": "oh-1",
+        "promptText": "Boş vaxtlarında nə etməyi xoşlayırsan?",
+        "hint": "Məsələn: “Futbol oynamağı xoşlayıram.”",
+        "expectedResponses": [
+          "futbol oynamağı xoşlayıram",
+          "rəsm çəkməyi xoşlayıram",
+          "musiqi dinləməyi xoşlayıram",
+          "kitab oxumağı xoşlayıram"
+        ],
+        "suggestedCorrection": "Boş vaxtlarımda futbol oynamağı xoşlayıram.",
+        "keywords": [
+          "xoşlayıram",
+          "sevirəm",
+          "futbol",
+          "rəsm",
+          "musiqi",
+          "kitab",
+          "oyun",
+          "üzgüçülük",
+          "film"
+        ]
+      },
+      {
+        "id": "oh-2",
+        "promptText": "Bunu həftədə neçə dəfə edirsən?",
+        "hint": "Məsələn: “Həftədə iki dəfə edirəm.”",
+        "expectedResponses": [
+          "həftədə iki dəfə edirəm",
+          "həftədə üç dəfə",
+          "hər gün edirəm"
+        ],
+        "suggestedCorrection": "Mən bunu həftədə iki dəfə edirəm.",
+        "keywords": [
+          "həftə",
+          "həftədə",
+          "dəfə",
+          "gün",
+          "bir",
+          "iki",
+          "üç",
+          "dörd"
+        ]
+      },
+      {
+        "id": "oh-3",
+        "promptText": "Səninlə bu hobbi ilə məşğul olan dostun var?",
+        "hint": "Məsələn: “Bəli, dostumla birlikdə edirik.”",
+        "expectedResponses": [
+          "bəli dostumla birlikdə edirik",
+          "bəli var",
+          "xeyr tək edirəm"
+        ],
+        "suggestedCorrection": "Bəli, dostumla birlikdə məşğul oluruq.",
+        "keywords": [
+          "bəli",
+          "xeyr",
+          "dost",
+          "dostumla",
+          "var",
+          "tək",
+          "birlikdə"
+        ]
+      },
+      {
+        "id": "oh-4",
+        "promptText": "Sonuncu dəfə hansı filmə baxmısan?",
+        "hint": "Məsələn: “Maraqlı cizgi filminə baxmışam.”",
+        "expectedResponses": [
+          "maraqlı filmə baxmışam",
+          "cizgi filminə baxdım",
+          "komediya filminə baxdım"
+        ],
+        "suggestedCorrection": "Sonuncu dəfə maraqlı cizgi filminə baxdım.",
+        "keywords": [
+          "film",
+          "filmə",
+          "filminə",
+          "cizgi",
+          "baxdım",
+          "baxmışam",
+          "maraqlı"
+        ]
+      },
+      {
+        "id": "oh-5",
+        "promptText": "Hansı idman növü sənin üçün daha maraqlıdır?",
+        "hint": "Məsələn: “Mənim üçün basketbol daha maraqlıdır.”",
+        "expectedResponses": [
+          "futbol daha maraqlıdır",
+          "basketbol daha maraqlıdır",
+          "üzgüçülük maraqlıdır",
+          "voleybol maraqlıdır"
+        ],
+        "suggestedCorrection": "Mənim üçün futbol daha maraqlıdır.",
+        "keywords": [
+          "futbol",
+          "basketbol",
+          "voleybol",
+          "üzgüçülük",
+          "şahmat",
+          "tennis",
+          "maraqlı",
+          "maraqlıdır"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "orta-dost",
+    "title": "Dostlarla söhbət",
+    "subtitle": "Yoldaşlarla gündəlik ünsiyyət",
+    "emoji": "🤝",
+    "level": "orta",
+    "steps": [
+      {
+        "id": "od-1",
+        "promptText": "Ən yaxın dostun kimdir?",
+        "hint": "Məsələn: “Ən yaxın dostum sinif yoldaşımdır.”",
+        "expectedResponses": [
+          "ən yaxın dostum",
+          "sinif yoldaşımdır",
+          "qonşumuzdur"
+        ],
+        "suggestedCorrection": "Mənim ən yaxın dostum sinif yoldaşımdır.",
+        "keywords": [
+          "dostum",
+          "yaxın",
+          "sinif",
+          "yoldaşımdır",
+          "qonşu"
+        ]
+      },
+      {
+        "id": "od-2",
+        "promptText": "Onunla harada görüşürsünüz?",
+        "hint": "Məsələn: “Məktəbdə və parkda görüşürük.”",
+        "expectedResponses": [
+          "məktəbdə görüşürük",
+          "parkda görüşürük",
+          "həyətdə görüşürük"
+        ],
+        "suggestedCorrection": "Biz məktəbdə və parkda görüşürük.",
+        "keywords": [
+          "məktəb",
+          "məktəbdə",
+          "park",
+          "parkda",
+          "həyət",
+          "həyətdə",
+          "görüşürük"
+        ]
+      },
+      {
+        "id": "od-3",
+        "promptText": "Dostunun ad günü nə vaxtdır?",
+        "hint": "Məsələn: “Onun ad günü may ayındadır.”",
+        "expectedResponses": [
+          "ad günü yaydadır",
+          "ad günü qışdadır",
+          "ad günü may ayındadır"
+        ],
+        "suggestedCorrection": "Dostumun ad günü may ayındadır.",
+        "keywords": [
+          "ad",
+          "günü",
+          "yay",
+          "qış",
+          "yaz",
+          "payız",
+          "ay",
+          "yanvar",
+          "fevral",
+          "mart",
+          "aprel",
+          "may",
+          "iyun",
+          "iyul",
+          "avqust",
+          "sentyabr",
+          "oktyabr",
+          "noyabr",
+          "dekabr"
+        ]
+      },
+      {
+        "id": "od-4",
+        "promptText": "Dostuna hansı hədiyyəni almaq istərdin?",
+        "hint": "Məsələn: “Ona maraqlı kitab alardım.”",
+        "expectedResponses": [
+          "ona kitab alardım",
+          "top alardım",
+          "oyun alardım",
+          "qələm alardım"
+        ],
+        "suggestedCorrection": "Mən dostuma maraqlı bir kitab alardım.",
+        "keywords": [
+          "kitab",
+          "top",
+          "oyun",
+          "qələm",
+          "hədiyyə",
+          "alardım",
+          "almaq"
+        ]
+      },
+      {
+        "id": "od-5",
+        "promptText": "Dostun sənə zəng edəndə nə deyirsən?",
+        "hint": "Məsələn: “Alo, salam! Necəsən?”",
+        "expectedResponses": [
+          "alo salam necəsən",
+          "salam eşidirəm",
+          "salam necəsən"
+        ],
+        "suggestedCorrection": "Alo, salam! Necəsən, nə var nə yox?",
+        "keywords": [
+          "alo",
+          "salam",
+          "necəsən",
+          "eşidirəm"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "orta-magaza",
+    "title": "Mağazada alış-veriş",
+    "subtitle": "Qiymət soruşmaq və nəzakətli cavab",
+    "emoji": "🛍️",
+    "level": "orta",
+    "steps": [
+      {
+        "id": "og-1",
+        "promptText": "Salam, mağazadan nə almaq istəyirsən?",
+        "hint": "Məsələn: “Salam, dəftər və qələm almaq istəyirəm.”",
+        "expectedResponses": [
+          "dəftər və qələm almaq istəyirəm",
+          "su almaq istəyirəm",
+          "kitab almaq istəyirəm"
+        ],
+        "suggestedCorrection": "Salam, dəftər və qələm almaq istəyirəm.",
+        "keywords": [
+          "dəftər",
+          "qələm",
+          "kitab",
+          "su",
+          "çörək",
+          "meyvə",
+          "almaq",
+          "istəyirəm"
+        ]
+      },
+      {
+        "id": "og-2",
+        "promptText": "Bu dəftərin qiyməti neçə manatdır?",
+        "hint": "Məsələn: “Bu dəftər iki manatdır.”",
+        "expectedResponses": [
+          "iki manatdır",
+          "üç manatdır",
+          "beş manatdır",
+          "bir manatdır"
+        ],
+        "suggestedCorrection": "Bu dəftərin qiyməti iki manatdır.",
+        "keywords": [
+          "manat",
+          "manatdır",
+          "qəpik",
+          "bir",
+          "iki",
+          "üç",
+          "dörd",
+          "beş",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      {
+        "id": "og-3",
+        "promptText": "Paket lazımdırmı?",
+        "hint": "Məsələn: “Bəli, zəhmət olmasa” və ya “Xeyr, lazım deyil.”",
+        "expectedResponses": [
+          "bəli zəhmət olmasa",
+          "xeyr lazım deyil",
+          "xeyr təşəkkür edirəm"
+        ],
+        "suggestedCorrection": "Xeyr, təşəkkür edirəm, paket lazım deyil.",
+        "keywords": [
+          "bəli",
+          "xeyr",
+          "lazım",
+          "lazımdır",
+          "deyil",
+          "zəhmət",
+          "olmasa",
+          "təşəkkür"
+        ]
+      },
+      {
+        "id": "og-4",
+        "promptText": "Kartla ödəyəcəksiniz, yoxsa nağd?",
+        "hint": "Məsələn: “Kartla ödəyəcəyəm.”",
+        "expectedResponses": [
+          "kartla ödəyəcəyəm",
+          "nağd ödəyəcəyəm",
+          "kartla",
+          "nağd"
+        ],
+        "suggestedCorrection": "Mən kartla ödəyəcəyəm.",
+        "keywords": [
+          "kart",
+          "kartla",
+          "nağd",
+          "ödəyəcəyəm"
+        ]
+      },
+      {
+        "id": "og-5",
+        "promptText": "Qəbz lazımdırmı?",
+        "hint": "Məsələn: “Bəli, zəhmət olmasa, qəbzi verin.”",
+        "expectedResponses": [
+          "bəli zəhmət olmasa",
+          "bəli qəbzi verin",
+          "xeyr lazım deyil"
+        ],
+        "suggestedCorrection": "Bəli, zəhmət olmasa, qəbzi verin.",
+        "keywords": [
+          "bəli",
+          "xeyr",
+          "qəbz",
+          "qəbzi",
+          "lazım",
+          "verin",
+          "zəhmət"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cetin-kafe",
+    "title": "Kafedə sifariş vermək",
+    "subtitle": "Real həyatda nəzakətli dialoq",
+    "emoji": "☕",
+    "level": "cetin",
+    "steps": [
+      {
+        "id": "ck-1",
+        "promptText": "Xoş gəldiniz! Bu gün nə sifariş etmək istəyirsiniz?",
+        "hint": "Məsələn: “Salam, mənə bir stəkan çay və tort verin, zəhmət olmasa.”",
+        "expectedResponses": [
+          "salam mənə çay və tort verin zəhmət olmasa",
+          "bir şirə və sendviç istəyirəm",
+          "mənə çay verin zəhmət olmasa"
+        ],
+        "suggestedCorrection": "Salam, zəhmət olmasa mənə bir stəkan çay və tort verin.",
+        "keywords": [
+          "zəhmət",
+          "olmasa",
+          "istəyirəm",
+          "verin",
+          "çay",
+          "şirə",
+          "su",
+          "tort",
+          "sendviç",
+          "pizza"
+        ]
+      },
+      {
+        "id": "ck-2",
+        "promptText": "İçkiniz isti olsun, yoxsa soyuq?",
+        "hint": "Məsələn: “İçkim soyuq olsa, daha yaxşı olar.”",
+        "expectedResponses": [
+          "isti olsun",
+          "soyuq olsun",
+          "ilıq olsun",
+          "soyuq olsa daha yaxşı olar"
+        ],
+        "suggestedCorrection": "İçkim soyuq olsa, daha yaxşı olar.",
+        "keywords": [
+          "isti",
+          "soyuq",
+          "ilıq",
+          "olsun",
+          "olsa",
+          "yaxşı"
+        ]
+      },
+      {
+        "id": "ck-3",
+        "promptText": "Sifarişi burada yeyəcəksiniz, yoxsa özünüzlə aparacaqsınız?",
+        "hint": "Məsələn: “Burada yeyəcəyəm, təşəkkür edirəm.”",
+        "expectedResponses": [
+          "burada yeyəcəyəm",
+          "özümlə aparacağam",
+          "burada qalacağam"
+        ],
+        "suggestedCorrection": "Sifarişi burada yeyəcəyəm, təşəkkür edirəm.",
+        "keywords": [
+          "burada",
+          "yeyəcəyəm",
+          "özümlə",
+          "aparacağam",
+          "qalacağam"
+        ]
+      },
+      {
+        "id": "ck-4",
+        "promptText": "Tortu hansı dadla istəyirsiniz: şokoladlı, yoxsa meyvəli?",
+        "hint": "Məsələn: “Mən şokoladlı tortu daha çox sevirəm.”",
+        "expectedResponses": [
+          "şokoladlı tort istəyirəm",
+          "meyvəli tort istəyirəm",
+          "şokoladlı olsun"
+        ],
+        "suggestedCorrection": "Mən şokoladlı tort istəyirəm, zəhmət olmasa.",
+        "keywords": [
+          "şokoladlı",
+          "şokolad",
+          "meyvəli",
+          "meyvə",
+          "tort",
+          "olsun",
+          "istəyirəm"
+        ]
+      },
+      {
+        "id": "ck-5",
+        "promptText": "Başqa bir istəyiniz varmı?",
+        "hint": "Məsələn: “Xeyr, çox sağ olun. Hesab nə qədərdir?”",
+        "expectedResponses": [
+          "xeyr çox sağ olun hesab nə qədərdir",
+          "xeyr təşəkkür edirəm",
+          "yox başqa istəyim yoxdur"
+        ],
+        "suggestedCorrection": "Xeyr, çox sağ olun. Hesab nə qədərdir?",
+        "keywords": [
+          "xeyr",
+          "yox",
+          "sağ",
+          "təşəkkür",
+          "hesab",
+          "qədər",
+          "qədərdir"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cetin-plan",
+    "title": "Həftəsonu planları",
+    "subtitle": "Gələcək zamanla fikrini ifadə etmək",
+    "emoji": "🌟",
+    "level": "cetin",
+    "steps": [
+      {
+        "id": "cp-1",
+        "promptText": "Bu həftəsonu haraya getməyi planlaşdırırsan?",
+        "hint": "Məsələn: “Ailəmlə parka getməyi planlaşdırıram.”",
+        "expectedResponses": [
+          "ailəmlə parka getməyi planlaşdırıram",
+          "dəniz kənarına gedəcəyik",
+          "nənəmgilə gedəcəyəm"
+        ],
+        "suggestedCorrection": "Bu həftəsonu ailəmlə parka getməyi planlaşdırıram.",
+        "keywords": [
+          "planlaşdırıram",
+          "gedəcəyik",
+          "gedəcəyəm",
+          "park",
+          "parka",
+          "dəniz",
+          "kənd",
+          "nənə",
+          "kino",
+          "ailə"
+        ]
+      },
+      {
+        "id": "cp-2",
+        "promptText": "Orada nə etmək sənə daha maraqlı olacaq?",
+        "hint": "Məsələn: “Gəzmək və şəkil çəkmək maraqlı olacaq.”",
+        "expectedResponses": [
+          "gəzmək və şəkil çəkmək maraqlı olacaq",
+          "dostlarla oynamaq maraqlı olacaq",
+          "filmə baxmaq xoş olacaq"
+        ],
+        "suggestedCorrection": "Orada gəzmək və şəkil çəkmək mənim üçün maraqlı olacaq.",
+        "keywords": [
+          "maraqlı",
+          "olacaq",
+          "gəzmək",
+          "şəkil",
+          "oynamaq",
+          "dincəlmək",
+          "baxmaq"
+        ]
+      },
+      {
+        "id": "cp-3",
+        "promptText": "Hava yağışlı olsa, nə edərsən?",
+        "hint": "Məsələn: “Hava yağışlı olsa, evdə filmə baxaram.”",
+        "expectedResponses": [
+          "yağış yağsa evdə filmə baxaram",
+          "evdə kitab oxuyaram",
+          "evdə oyun oynayaram"
+        ],
+        "suggestedCorrection": "Hava yağışlı olsa, evdə filmə baxaram.",
+        "keywords": [
+          "evdə",
+          "film",
+          "filmə",
+          "kitab",
+          "oyun",
+          "oxuyaram",
+          "baxaram",
+          "oynayaram",
+          "olsa"
+        ]
+      },
+      {
+        "id": "cp-4",
+        "promptText": "Bazar axşamı dərslərə necə hazırlaşırsan?",
+        "hint": "Məsələn: “Çantamı yığıram və dərslərimi təkrarlayıram.”",
+        "expectedResponses": [
+          "çantamı yığıram və dərslərimi təkrarlayıram",
+          "dərslərimi oxuyuram",
+          "kitablarımı hazırlayıram"
+        ],
+        "suggestedCorrection": "Bazar axşamı çantamı yığıram və dərslərimi təkrarlayıram.",
+        "keywords": [
+          "çantamı",
+          "yığıram",
+          "dərslərimi",
+          "təkrarlayıram",
+          "hazırlayıram",
+          "oxuyuram"
+        ]
+      },
+      {
+        "id": "cp-5",
+        "promptText": "Növbəti həftə üçün əsas məqsədin nədir?",
+        "hint": "Məsələn: “Dərslərdə daha diqqətli olmaq istəyirəm.”",
+        "expectedResponses": [
+          "dərslərdə daha diqqətli olmaq istəyirəm",
+          "yaxşı qiymətlər almaq istəyirəm",
+          "yeni sözlər öyrənmək istəyirəm"
+        ],
+        "suggestedCorrection": "Növbəti həftə dərslərdə daha diqqətli olmaq istəyirəm.",
+        "keywords": [
+          "məqsədim",
+          "diqqətli",
+          "qiymətlər",
+          "almaq",
+          "öyrənmək",
+          "istəyirəm",
+          "yaxşı"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cetin-saglamliq",
+    "title": "Sağlam həyat və idman",
+    "subtitle": "Sağlam vərdişlər haqqında fikir bildirmək",
+    "emoji": "💪",
+    "level": "cetin",
+    "steps": [
+      {
+        "id": "cs-1",
+        "promptText": "Sağlam qalmaq üçün hər gün nə etmək lazımdır?",
+        "hint": "Məsələn: “Hər gün idman etmək və bol su içmək lazımdır.”",
+        "expectedResponses": [
+          "idman etmək və bol su içmək lazımdır",
+          "gəzmək və sağlam qidalanmaq lazımdır",
+          "vaxtında yatmaq lazımdır"
+        ],
+        "suggestedCorrection": "Sağlam qalmaq üçün idman etmək və bol su içmək lazımdır.",
+        "keywords": [
+          "idman",
+          "su",
+          "içmək",
+          "gəzmək",
+          "yatmaq",
+          "qidalanmaq",
+          "lazımdır"
+        ]
+      },
+      {
+        "id": "cs-2",
+        "promptText": "Meyvə və tərəvəz yeməyi niyə vacib sayırsan?",
+        "hint": "Məsələn: “Çünki onlarda çoxlu vitamin var.”",
+        "expectedResponses": [
+          "çünki onlarda vitamin var",
+          "sağlamlıq üçün vacibdir",
+          "bizi güclü edir"
+        ],
+        "suggestedCorrection": "Çünki meyvə və tərəvəzlərdə çoxlu vitamin var.",
+        "keywords": [
+          "çünki",
+          "vitamin",
+          "var",
+          "sağlamlıq",
+          "güclü",
+          "vacib",
+          "vacibdir"
+        ]
+      },
+      {
+        "id": "cs-3",
+        "promptText": "Gecə neçə saat yatmaq sənə kifayət edir?",
+        "hint": "Məsələn: “Mənə səkkiz və ya doqquz saat yatmaq kifayətdir.”",
+        "expectedResponses": [
+          "səkkiz saat yatmaq kifayətdir",
+          "doqquz saat yatıram",
+          "səkkiz saat yatıram"
+        ],
+        "suggestedCorrection": "Mənə gecə səkkiz saat yatmaq kifayət edir.",
+        "keywords": [
+          "saat",
+          "yatmaq",
+          "yatıram",
+          "yeddi",
+          "səkkiz",
+          "doqquz",
+          "kifayət",
+          "kifayətdir",
+          "7",
+          "8",
+          "9"
+        ]
+      },
+      {
+        "id": "cs-4",
+        "promptText": "Kompüter və telefondan çox istifadə etdikdə gözünü necə qoruyursan?",
+        "hint": "Məsələn: “Tez-tez fasilə verirəm və uzağa baxıram.”",
+        "expectedResponses": [
+          "fasilə verirəm və dincəlirəm",
+          "ekrana az baxıram",
+          "gözlərimi dincəldirəm"
+        ],
+        "suggestedCorrection": "Tez-tez fasilə verirəm və gözlərimi dincəldirəm.",
+        "keywords": [
+          "fasilə",
+          "verirəm",
+          "dincəlirəm",
+          "dincəldirəm",
+          "az",
+          "baxıram",
+          "uzağa"
+        ]
+      },
+      {
+        "id": "cs-5",
+        "promptText": "Səhər idmanı əhvalına necə təsir edir?",
+        "hint": "Məsələn: “Mənə enerji verir və əhvalımı yaxşılaşdırır.”",
+        "expectedResponses": [
+          "mənə enerji verir",
+          "əhvalımı yaxşılaşdırır",
+          "özümü gümrah hiss edirəm"
+        ],
+        "suggestedCorrection": "Səhər idmanı mənə enerji verir və əhvalımı yaxşılaşdırır.",
+        "keywords": [
+          "enerji",
+          "verir",
+          "əhvalımı",
+          "yaxşılaşdırır",
+          "gümrah",
+          "hiss",
+          "edirəm"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cetin-seyahet",
+    "title": "Səyahət və arzular",
+    "subtitle": "Azərbaycan və dünya haqqında söhbət",
+    "emoji": "✈️",
+    "level": "cetin",
+    "steps": [
+      {
+        "id": "cy-1",
+        "promptText": "Azərbaycanda ən çox hansı şəhəri və ya rayonu görmək istəyirsən?",
+        "hint": "Məsələn: “Mən Şuşanı və ya Qəbələni görmək istəyirəm.”",
+        "expectedResponses": [
+          "qəbələni görmək istəyirəm",
+          "şəkini görmək istəyirəm",
+          "şuşanı görmək istəyirəm",
+          "gəncəni görmək istəyirəm"
+        ],
+        "suggestedCorrection": "Mən ən çox Qəbələni görmək istəyirəm.",
+        "keywords": [
+          "görmək",
+          "istəyirəm",
+          "bakı",
+          "şuşa",
+          "şuşanı",
+          "qəbələ",
+          "qəbələni",
+          "şəki",
+          "şəkini",
+          "gəncə",
+          "quba",
+          "lənkəran"
+        ]
+      },
+      {
+        "id": "cy-2",
+        "promptText": "Səyahətə gedəndə çantana ən birinci nə qoyursan?",
+        "hint": "Məsələn: “Ən birinci paltarlarımı və kitabımı qoyuram.”",
+        "expectedResponses": [
+          "paltarlarımı və kitabımı qoyuram",
+          "telefonumu və suyumu qoyuram",
+          "eynəyimi və dəftərimi qoyuram"
+        ],
+        "suggestedCorrection": "Səyahətə gedəndə çantama ən birinci paltarlarımı qoyuram.",
+        "keywords": [
+          "paltar",
+          "paltarlarımı",
+          "kitab",
+          "kitabımı",
+          "telefon",
+          "su",
+          "qoyuram",
+          "çantama"
+        ]
+      },
+      {
+        "id": "cy-3",
+        "promptText": "Hansı nəqliyyatla səyahət etmək sənə daha rahatdır?",
+        "hint": "Məsələn: “Mənə qatarla səyahət etmək daha rahatdır.”",
+        "expectedResponses": [
+          "qatarla səyahət etmək rahatdır",
+          "təyyarə ilə uçmaq rahatdır",
+          "avtomobillə getmək rahatdır"
+        ],
+        "suggestedCorrection": "Mənə qatarla səyahət etmək daha rahatdır.",
+        "keywords": [
+          "qatar",
+          "qatarla",
+          "təyyarə",
+          "avtobus",
+          "maşın",
+          "avtomobil",
+          "avtomobillə",
+          "rahat",
+          "rahatdır"
+        ]
+      },
+      {
+        "id": "cy-4",
+        "promptText": "Gələcəkdə hansı peşəni seçmək istəyirsən?",
+        "hint": "Məsələn: “Gələcəkdə proqramçı olmaq istəyirəm.”",
+        "expectedResponses": [
+          "proqramçı olmaq istəyirəm",
+          "həkim olmaq istəyirəm",
+          "müəllim olmaq istəyirəm",
+          "memar olmaq istəyirəm"
+        ],
+        "suggestedCorrection": "Gələcəkdə proqramçı olmaq istəyirəm.",
+        "keywords": [
+          "proqramçı",
+          "həkim",
+          "müəllim",
+          "memar",
+          "rəssam",
+          "mühəndis",
+          "idmançı",
+          "olmaq",
+          "istəyirəm"
+        ]
+      },
+      {
+        "id": "cy-5",
+        "promptText": "Bu peşədə sənə ən maraqlı gələn nədir?",
+        "hint": "Məsələn: “İnsanlara kömək etmək və yeni şeylər yaratmaq.”",
+        "expectedResponses": [
+          "insanlara kömək etmək maraqlıdır",
+          "yeni şeylər yaratmaq istəyirəm",
+          "proqramlar hazırlamaq maraqlıdır"
+        ],
+        "suggestedCorrection": "Bu peşədə yeni şeylər yaratmaq mənə çox maraqlıdır.",
+        "keywords": [
+          "kömək",
+          "etmək",
+          "yeni",
+          "yaratmaq",
+          "hazırlamaq",
+          "maraqlı",
+          "maraqlıdır"
+        ]
+      }
+    ]
+  }
+];
+
+      var GREAT_MSGS = [
+        'Əla cavab verdin! Çox aydın danışdın!',
+        'Möhtəşəmsən! Səsin çox gözəl və aydın eşidildi!',
+        'Afərin! Düzgün və tam cümlə qurdun!',
+        'Super iş! Səninlə fəxr edirəm!'
+      ];
+      var GOOD_MSGS = [
+        'Çox yaxşı! Bir az da aydın danışsaq, əla olacaq!',
+        'Əla cəhd etdin! Çox yaxınlaşdın!',
+        'Yaxşı gedirsən! Gəl düzgün variantı birlikdə təkrarlayaq.',
+        'Afərin, çox cəsarətlisən! Bir az daha yavaş danışsaq daha yaxşı olar.'
+      ];
+      var TRY_MSGS = [
+        'Əla cəhd etdin! Gəl bir az daha yavaş və sakit təkrarlayaq.',
+        'Heç nə olmaz, öyrənmək belə olur! İndi düzgün cümləni dinləyək.',
+        'Səninlə məşq etmək çox xoşdur! Bir daha cəhd edə bilərsən.'
+      ];
+
+      // App state (yalnız RAM-da saxlanılır — məxfilik)
+      var state = {
+        level: 'orta',
+        topic: null,
+        stepIndex: 0,
+        records: [],
+        lastEval: null,
+        isRecording: false,
+        isProcessing: false,
+        muted: false,
+        sttKey: '',
+        ttsKey: '',
+        recStartTime: 0
+      };
+
+      var activeAudio = null;
+      var recognition = null;
+      var mediaRecorder = null;
+      var mediaStream = null;
+      var mediaChunks = [];
+      var toastTimer = null;
+      var celebTimer = null;
+
+      function $(id) { return document.getElementById(id); }
+
+      function showToast(msg) {
+        var el = $('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
+      }
+
+      function playChime(stars) {
+        if (state.muted) return;
+        try {
+          var AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          var ctx = new AudioCtx();
+          var notes = stars >= 3 ? [523.25, 659.25, 783.99] : stars === 2 ? [523.25, 659.25] : [440];
+          notes.forEach(function (freq, idx) {
+            var osc = ctx.createOscillator();
+            var gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = freq;
+            gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.11);
+            gain.gain.exponentialRampToValueAtTime(0.08, ctx.currentTime + idx * 0.11 + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.11 + 0.25);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(ctx.currentTime + idx * 0.11);
+            osc.stop(ctx.currentTime + idx * 0.11 + 0.28);
+          });
+        } catch (e) { /* səssiz keç */ }
+      }
+
+      function showScreen(name) {
+        stopSpeaking();
+        stopAllRecording();
+        ['screenHome', 'screenTopics', 'screenDialogue', 'screenSummary'].forEach(function (id) {
+          $(id).classList.remove('active');
+        });
+        $(name).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function normalizeAz(input) {
+        return String(input || '')
+          .toLocaleLowerCase('az-AZ')
+          .replace(/[.,!?;:"'“”‘’()—–-]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function pick(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+      }
+
+      function levenshtein(a, b) {
+        var m = a.length, n = b.length;
+        if (!m) return n;
+        if (!n) return m;
+        var dp = [];
+        for (var i = 0; i <= m; i++) {
+          dp[i] = [i];
+        }
+        for (var j = 1; j <= n; j++) {
+          dp[0][j] = j;
+        }
+        for (i = 1; i <= m; i++) {
+          for (j = 1; j <= n; j++) {
+            var cost = a[i - 1] === b[j - 1] ? 0 : 1;
+            dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+          }
+        }
+        return dp[m][n];
+      }
+
+      function wordsMatch(sw, tw) {
+        if (sw === tw) return 1;
+        if (Math.min(sw.length, tw.length) >= 4) {
+          var dist = levenshtein(sw, tw);
+          var maxLen = Math.max(sw.length, tw.length);
+          if (dist === 1 && maxLen >= 4) return 0.85;
+          if (dist === 2 && maxLen >= 7) return 0.7;
+        }
+        return 0;
+      }
+
+      function sentenceSimilarity(spokenNorm, targetNorm) {
+        var sw = spokenNorm.split(' ').filter(Boolean);
+        var tw = targetNorm.split(' ').filter(Boolean);
+        if (!sw.length || !tw.length) return 0;
+
+        var usedSpoken = {};
+        var matchedWeight = 0;
+        for (var i = 0; i < tw.length; i++) {
+          var best = 0;
+          var bestIdx = -1;
+          for (var j = 0; j < sw.length; j++) {
+            if (usedSpoken[j]) continue;
+            var w = wordsMatch(sw[j], tw[i]);
+            if (w > best) {
+              best = w;
+              bestIdx = j;
+            }
+          }
+          if (bestIdx !== -1 && best > 0) {
+            usedSpoken[bestIdx] = true;
+            matchedWeight += best;
+          }
+        }
+
+        // F1 tipli dəqiq hesab: həm artıq/səhv sözləri, həm də çatışmayan sözləri nəzərə alır
+        var recall = matchedWeight / tw.length;
+        var precision = matchedWeight / sw.length;
+        if (recall + precision === 0) return 0;
+        return Math.round(((2 * recall * precision) / (recall + precision)) * 100);
+      }
+
+      function evaluateSpeech(rawText, step, durationMs) {
+        var cleaned = String(rawText || '').trim();
+        var norm = normalizeAz(cleaned);
+
+        if (!norm) {
+          return {
+            spokenText: '',
+            correctedText: step.suggestedCorrection,
+            hasMistake: true,
+            status: 'try_again',
+            encouragement: 'Səs və ya mətn tapılmadı. Yenidən yavaş cəhd edək!',
+            starsEarned: 0,
+            tips: ['Mikrofona bir az yaxın danışa bilərsən və ya cavabını yaza bilərsən.']
+          };
+        }
+
+        var spokenWords = norm.split(' ').filter(Boolean);
+
+        // Nümunə cavablar + suggestedCorrection ilə ən yüksək dəqiq uyğunluğu tap
+        var candidates = step.expectedResponses.concat([step.suggestedCorrection]);
+        var bestScore = 0;
+        var bestCandidate = step.suggestedCorrection;
+        candidates.forEach(function (cand) {
+          var sc = sentenceSimilarity(norm, normalizeAz(cand));
+          if (sc > bestScore) {
+            bestScore = sc;
+            bestCandidate = cand;
+          }
+        });
+
+        // Açar söz uyğunluğu (yalnız tam və ya çox yaxın sözlər!)
+        var matchedKeywords = step.keywords.filter(function (kw) {
+          var kwNorm = normalizeAz(kw);
+          return spokenWords.some(function (sw) { return wordsMatch(sw, kwNorm) >= 0.8; });
+        });
+
+        // Əgər heç bir açar söz və heç bir nümunə uyğunluğu yoxdursa — açıq-aşkar səhv cavab!
+        var finalScore = bestScore;
+        if (matchedKeywords.length >= 1 && finalScore < 55) {
+          finalScore = Math.max(finalScore, matchedKeywords.length >= 2 ? 62 : 48);
+        }
+        if (matchedKeywords.length === 0 && bestScore < 45) {
+          finalScore = Math.min(finalScore, 25);
+        }
+
+        var tips = [];
+        var durSec = Math.max(0.8, durationMs / 1000);
+        if (spokenWords.length / durSec > 3.3 && spokenWords.length >= 3) {
+          tips.push('Bir az daha yavaş danışsaq, səsin daha aydın eşidilər.');
+        }
+
+        var status = 'try_again';
+        var hasMistake = true;
+        var stars = 1;
+        var encour = '';
+
+        if (finalScore >= 78) {
+          status = 'great';
+          hasMistake = false;
+          stars = 3;
+          encour = pick(GREAT_MSGS);
+        } else if (finalScore >= 45) {
+          status = 'good';
+          hasMistake = true;
+          stars = 2;
+          encour = 'Yaxşı cəhd etdin! Kiçik düzəliş var, gəl birlikdə baxaq.';
+          tips.push('Aşağıdakı düzgün cümləni bir də yavaş oxuya bilərsən.');
+        } else {
+          status = 'try_again';
+          hasMistake = true;
+          stars = 1;
+          encour = 'Bu cavab suala tam uyğun gəlmədi. Gəl düzgün variantı dinləyək!';
+          tips.push('İpucuna baxıb yenidən cəhd edə bilərsən.');
+        }
+
+        return {
+          spokenText: cleaned,
+          correctedText: hasMistake ? step.suggestedCorrection : bestCandidate && cleaned.length < 3 ? step.suggestedCorrection : cleaned,
+          hasMistake: hasMistake,
+          status: status,
+          encouragement: encour,
+          starsEarned: stars,
+          tips: tips
+        };
+      }
+
+      function stopSpeaking() {
+        if (activeAudio) {
+          try {
+            activeAudio.pause();
+            activeAudio.src = '';
+          } catch (e) { /* noop */ }
+          activeAudio = null;
+        }
+        try {
+          if (window.speechSynthesis) window.speechSynthesis.cancel();
+        } catch (e) { /* noop */ }
+      }
+
+      var cachedVoices = [];
+      function loadVoices() {
+        try {
+          if (window.speechSynthesis && window.speechSynthesis.getVoices) {
+            cachedVoices = window.speechSynthesis.getVoices() || [];
+          }
+        } catch (e) { cachedVoices = []; }
+      }
+      loadVoices();
+      try {
+        if (window.speechSynthesis && 'onvoiceschanged' in window.speechSynthesis) {
+          window.speechSynthesis.onvoiceschanged = function () { loadVoices(); updateVoiceStatusBadge(); };
+        }
+      } catch (e) { /* noop */ }
+
+      function pickBestVoice() {
+        loadVoices();
+        if (!cachedVoices.length) return { voice: null, mode: 'none' };
+        var az = cachedVoices.find(function (v) { return /^az([-_]|$)/i.test(v.lang); });
+        if (az) return { voice: az, mode: 'az' };
+        var tr = cachedVoices.find(function (v) { return /^tr([-_]|$)/i.test(v.lang); });
+        if (tr) return { voice: tr, mode: 'tr' };
+        // Digər dillərə (ingilis, rus və s.) HEÇ VAXT keçmirik ki, naməlum dildə oxumasın!
+        return { voice: null, mode: 'none' };
+      }
+
+      function prepareTextForVoice(text, mode) {
+        if (mode === 'tr') {
+          // Türk səsi üçün ə/x hərflərini daha aydın tələffüz olunan formaya salırıq
+          return text
+            .replace(/Ə/g, 'E')
+            .replace(/ə/g, 'e')
+            .replace(/X/g, 'H')
+            .replace(/x/g, 'h')
+            .replace(/Q/g, 'G')
+            .replace(/q/g, 'g');
+        }
+        return text;
+      }
+
+      function updateVoiceStatusBadge() {
+        var el = $('voiceStatus');
+        if (!el) return;
+        if (state.ttsKey) {
+          el.textContent = '🗣️ Səs: Google Cloud (az-AZ)';
+          el.style.color = '#065F46';
+          return;
+        }
+        var picked = pickBestVoice();
+        if (picked.mode === 'az') {
+          el.textContent = '🗣️ Səs: Cihaz (az-AZ)';
+          el.style.color = '#065F46';
+        } else if (picked.mode === 'tr') {
+          el.textContent = '🗣️ Səs: Türk səsi (yaxın tələffüz — az-AZ quraşdırmaq tövsiyə olunur)';
+          el.style.color = '#92400E';
+        } else {
+          el.textContent = '🔇 Bu cihazda Azərbaycan səsi tapılmadı (⚙️ API açarı əlavə edin və ya Google Speech-də az-AZ yükləyin)';
+          el.style.color = '#B45309';
+        }
+      }
+
+      function browserSpeak(text, rate) {
+        return new Promise(function (resolve) {
+          if (!window.speechSynthesis) {
+            showToast('Brauzer səsləndirməni dəstəkləmir');
+            resolve();
+            return;
+          }
+          var picked = pickBestVoice();
+          updateVoiceStatusBadge();
+          if (picked.mode === 'none') {
+            showToast('Bu cihazda az-AZ səsi yoxdur (⚙️ API və ya Google Speech quraşdırın)');
+            resolve();
+            return;
+          }
+          try {
+            window.speechSynthesis.cancel();
+            setTimeout(function () {
+              try {
+                var cleanForVoice = prepareTextForVoice(text, picked.mode);
+                var utter = new SpeechSynthesisUtterance(cleanForVoice);
+                utter.voice = picked.voice;
+                utter.lang = picked.voice.lang;
+                utter.volume = 1;
+                utter.rate = Math.max(0.65, Math.min(0.95, rate || 0.78));
+                utter.pitch = 1.02;
+                utter.onend = function () { resolve(); };
+                utter.onerror = function () { resolve(); };
+                window.speechSynthesis.speak(utter);
+                if (window.speechSynthesis.paused) {
+                  window.speechSynthesis.resume();
+                }
+              } catch (err) {
+                resolve();
+              }
+            }, 60);
+          } catch (e) {
+            resolve();
+          }
+        });
+      }
+
+      async function speakAz(text, rate) {
+        if (!text || state.muted) return;
+        stopSpeaking();
+        var clean = text.trim();
+        if (!clean) return;
+
+        if (!state.ttsKey) {
+          await browserSpeak(clean, rate);
+          return;
+        }
+
+        try {
+          var res = await fetch('https://texttospeech.googleapis.com/v1/text:synthesize?key=' + encodeURIComponent(state.ttsKey), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              input: { text: clean },
+              voice: { languageCode: 'az-AZ' },
+              audioConfig: {
+                audioEncoding: 'MP3',
+                speakingRate: Math.max(0.65, Math.min(0.95, rate || 0.78)),
+                pitch: 1.5
+              }
+            })
+          });
+          if (!res.ok) {
+            await browserSpeak(clean, rate);
+            return;
+          }
+          var data = await res.json();
+          if (!data || !data.audioContent) {
+            await browserSpeak(clean, rate);
+            return;
+          }
+          await new Promise(function (resolve) {
+            var audio = new Audio('data:audio/mp3;base64,' + data.audioContent);
+            activeAudio = audio;
+            audio.onended = function () { activeAudio = null; resolve(); };
+            audio.onerror = function () { activeAudio = null; resolve(); };
+            audio.play().catch(function () { activeAudio = null; resolve(); });
+          });
+        } catch (e) {
+          await browserSpeak(clean, rate);
+        }
+      }
+
+      function buildFeedbackSpeech(ev) {
+        var parts = [];
+        if (ev.spokenText) parts.push('Sən dedin: ' + ev.spokenText + '.');
+        if (ev.hasMistake && ev.correctedText) parts.push('Daha düzgün variantı belədir: ' + ev.correctedText + '.');
+        parts.push(ev.encouragement);
+        return parts.join(' ');
+      }
+
+      function showError(msg) {
+        var box = $('errorBox');
+        if (!msg) {
+          box.textContent = '';
+          box.classList.remove('show');
+          return;
+        }
+        box.textContent = '⚠️ ' + msg;
+        box.classList.add('show');
+      }
+
+      function showCelebration(stars) {
+        var el = $('celebrationOverlay');
+        $('celebrationEmoji').textContent = stars >= 3 ? '👏⭐🎉' : stars === 2 ? '👍⭐' : '🔄💡';
+        $('celebrationText').textContent = stars >= 3 ? 'Əla! +3 ulduz' : stars === 2 ? 'Yaxınlaşdın! +2 ulduz' : 'Yenidən cəhd edək!';
+        el.classList.add('show');
+        playChime(stars);
+        clearTimeout(celebTimer);
+        celebTimer = setTimeout(function () { el.classList.remove('show'); }, 1400);
+      }
+
+      function updateMicUI() {
+        var btn = $('btnMic');
+        var lbl = $('micLabel');
+        btn.classList.remove('recording', 'processing');
+        if (state.isProcessing) {
+          btn.classList.add('processing');
+          btn.textContent = '⏳';
+          lbl.textContent = 'Yoxlanılır...';
+        } else if (state.isRecording) {
+          btn.classList.add('recording');
+          btn.textContent = '⏹';
+          lbl.textContent = 'Bitirmək üçün toxun';
+        } else {
+          btn.textContent = '🎤';
+          lbl.textContent = 'Danışmaq üçün toxun';
+        }
+      }
+
+      function stopAllRecording() {
+        if (recognition) {
+          try { recognition.abort(); } catch (e) { /* noop */ }
+          recognition = null;
+        }
+        if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+          try { mediaRecorder.stop(); } catch (e) { /* noop */ }
+        }
+        mediaRecorder = null;
+        mediaChunks = [];
+        if (mediaStream) {
+          mediaStream.getTracks().forEach(function (t) { t.stop(); });
+          mediaStream = null;
+        }
+        state.isRecording = false;
+        state.isProcessing = false;
+      }
+
+      function blobToBase64(blob) {
+        return new Promise(function (resolve, reject) {
+          var reader = new FileReader();
+          reader.onerror = function () { reject(new Error('Səs məlumatı oxunmadı.')); };
+          reader.onloadend = function () {
+            var res = typeof reader.result === 'string' ? reader.result : '';
+            resolve(res.indexOf(',') !== -1 ? res.split(',')[1] : res);
+          };
+          reader.readAsDataURL(blob);
+        });
+      }
+
+      function handleEvaluatedAnswer(spokenText, durationMs) {
+        var step = state.topic.steps[state.stepIndex];
+        var ev = evaluateSpeech(spokenText, step, durationMs);
+        state.lastEval = ev;
+
+        state.records = state.records.filter(function (r) { return r.stepId !== step.id; });
+        state.records.push({
+          stepId: step.id,
+          promptText: step.promptText,
+          spokenText: ev.spokenText,
+          correctedText: ev.correctedText,
+          status: ev.status,
+          starsEarned: ev.starsEarned
+        });
+
+        var totalStars = state.records.reduce(function (s, r) { return s + r.starsEarned; }, 0);
+        $('liveStars').textContent = '⭐ ' + totalStars;
+
+        showCelebration(ev.starsEarned);
+        renderFeedback(ev);
+
+        var rate = Math.max(0.7, LEVEL_META[state.topic.level].rate - 0.04);
+        speakAz(buildFeedbackSpeech(ev), rate);
+      }
+
+      async function handleMicClick() {
+        showError('');
+        stopSpeaking();
+
+        if (state.isProcessing) return;
+
+        // Əgər aktiv Google Cloud STT açarı varsa MediaRecorder ilə real-time emal
+        if (state.sttKey) {
+          if (!state.isRecording) {
+            try {
+              mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+              mediaChunks = [];
+              var mime = MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus' : 'audio/webm';
+              mediaRecorder = new MediaRecorder(mediaStream, { mimeType: mime });
+              mediaRecorder.ondataavailable = function (e) {
+                if (e.data && e.data.size > 0) mediaChunks.push(e.data);
+              };
+              state.recStartTime = Date.now();
+              mediaRecorder.start();
+              state.isRecording = true;
+              updateMicUI();
+            } catch (err) {
+              showError('Mikrofon icazəsi verilmədi. Brauzerdən mikrofona icazə verin.');
+            }
+            return;
+          }
+
+          state.isRecording = false;
+          state.isProcessing = true;
+          updateMicUI();
+          var durMs = Math.max(0, Date.now() - state.recStartTime);
+          var rec = mediaRecorder;
+          mediaRecorder = null;
+
+          rec.onstop = async function () {
+            try {
+              var blob = new Blob(mediaChunks, { type: rec.mimeType || 'audio/webm' });
+              mediaChunks = [];
+              if (mediaStream) {
+                mediaStream.getTracks().forEach(function (t) { t.stop(); });
+                mediaStream = null;
+              }
+              var b64 = await blobToBase64(blob);
+              var res = await fetch('https://speech.googleapis.com/v1/speech:recognize?key=' + encodeURIComponent(state.sttKey), {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  config: {
+                    encoding: 'WEBM_OPUS',
+                    sampleRateHertz: 48000,
+                    languageCode: 'az-AZ',
+                    enableAutomaticPunctuation: true
+                  },
+                  audio: { content: b64 }
+                })
+              });
+              if (!res.ok) {
+                throw new Error('Google Cloud STT cavab vermədi (' + res.status + ').');
+              }
+              var data = await res.json();
+              var transcript = (data.results || []).map(function (it) {
+                return (it.alternatives && it.alternatives[0] && it.alternatives[0].transcript) || '';
+              }).join(' ').trim();
+              state.isProcessing = false;
+              updateMicUI();
+              handleEvaluatedAnswer(transcript, durMs);
+            } catch (err) {
+              state.isProcessing = false;
+              updateMicUI();
+              showError(err.message || 'Səs tanıma xətası baş verdi.');
+            }
+          };
+          rec.stop();
+          return;
+        }
+
+        // Default: Brauzerin daxili Web Speech API (az-AZ)
+        var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRec) {
+          showError('Bu brauzer səs tanımanı dəstəkləmir. Chrome istifadə edin və ya cavabınızı aşağıdakı xanaya yazın.');
+          return;
+        }
+
+        if (state.isRecording && recognition) {
+          recognition.stop();
+          return;
+        }
+
+        try {
+          recognition = new SpeechRec();
+          recognition.lang = 'az-AZ';
+          recognition.interimResults = false;
+          recognition.maxAlternatives = 1;
+          state.recStartTime = Date.now();
+          state.isRecording = true;
+          updateMicUI();
+
+          recognition.onresult = function (event) {
+            var transcript = (event.results && event.results[0] && event.results[0][0] && event.results[0][0].transcript) || '';
+            var durMs = Math.max(0, Date.now() - state.recStartTime);
+            state.isRecording = false;
+            state.isProcessing = false;
+            updateMicUI();
+            handleEvaluatedAnswer(transcript, durMs);
+          };
+
+          recognition.onerror = function () {
+            state.isRecording = false;
+            state.isProcessing = false;
+            updateMicUI();
+            showError('Səs aydın eşidilmədi. Yenidən toxunub yavaş danışın və ya yazaraq cavab verin.');
+          };
+
+          recognition.onend = function () {
+            state.isRecording = false;
+            updateMicUI();
+          };
+
+          recognition.start();
+        } catch (err) {
+          state.isRecording = false;
+          updateMicUI();
+          showError('Mikrofonu başlatmaq alınmadı.');
+        }
+      }
+
+      function renderLevels() {
+        var wrap = $('levelList');
+        wrap.innerHTML = '';
+        ['asan', 'orta', 'cetin'].forEach(function (lvl) {
+          var meta = LEVEL_META[lvl];
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'level-card level-' + lvl;
+          btn.innerHTML =
+            '<span class="level-emoji">' + meta.emoji + '</span>' +
+            '<div class="level-info">' +
+              '<div class="level-name">' + meta.label + '</div>' +
+              '<div class="level-desc">' + meta.desc + '</div>' +
+            '</div>' +
+            '<div class="go-circle">→</div>';
+          btn.addEventListener('click', function () {
+            state.level = lvl;
+            renderTopics();
+            showScreen('screenTopics');
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function renderTopics() {
+        var meta = LEVEL_META[state.level];
+        var badge = $('topicLevelBadge');
+        badge.textContent = meta.emoji + ' ' + meta.label + ' səviyyə';
+        badge.style.background = meta.bg;
+        badge.style.borderColor = meta.border;
+        badge.style.color = meta.text;
+
+        var wrap = $('topicList');
+        wrap.innerHTML = '';
+        DIALOGUE_TOPICS.filter(function (t) { return t.level === state.level; }).forEach(function (topic) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'topic-card';
+          btn.innerHTML =
+            '<span class="topic-emoji">' + topic.emoji + '</span>' +
+            '<div class="topic-info">' +
+              '<div class="topic-title">' + topic.title + '</div>' +
+              '<div class="topic-sub">' + topic.subtitle + '</div>' +
+              '<span class="topic-meta">' + topic.steps.length + ' sual-cavab</span>' +
+            '</div>' +
+            '<div class="play-badge">▶</div>';
+          btn.addEventListener('click', function () {
+            startTopic(topic);
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function startTopic(topic) {
+        state.topic = topic;
+        state.stepIndex = 0;
+        state.records = [];
+        state.lastEval = null;
+        showScreen('screenDialogue');
+        renderCurrentStep();
+      }
+
+      function renderCurrentStep() {
+        var topic = state.topic;
+        var step = topic.steps[state.stepIndex];
+        var meta = LEVEL_META[topic.level];
+        var pct = Math.round(((state.stepIndex + 1) / topic.steps.length) * 100);
+        var totalStars = state.records.reduce(function (s, r) { return s + r.starsEarned; }, 0);
+
+        $('liveStars').textContent = '⭐ ' + totalStars;
+        $('progressFill').style.width = pct + '%';
+        $('progressLabel').textContent = topic.emoji + ' ' + topic.title + ' • Sual ' + (state.stepIndex + 1) + ' / ' + topic.steps.length;
+        $('promptText').textContent = step.promptText;
+        $('hintText').textContent = '💡 İpucu: ' + step.hint;
+        $('typeInput').value = '';
+        showError('');
+        $('micSection').style.display = 'block';
+        $('feedbackSection').style.display = 'none';
+        $('feedbackSection').innerHTML = '';
+        $('micSublabel').textContent = state.sttKey
+          ? 'Google Cloud STT (az-AZ) aktivdir — yalnız real-time emal.'
+          : 'Sakit yerdə, yavaş və aydın danış.';
+        updateMicUI();
+        updateVoiceStatusBadge();
+        speakAz(step.promptText, meta.rate);
+      }
+
+      function renderFeedback(ev) {
+        var isLast = state.stepIndex + 1 >= state.topic.steps.length;
+        var stars = '';
+        for (var i = 0; i < ev.starsEarned; i++) stars += '⭐';
+
+        var html =
+          '<div class="feedback-card feedback-' + ev.status + '">' +
+            '<div class="fb-header">' +
+              '<div class="fb-stars">' + stars + '</div>' +
+              '<p class="fb-encouragement">' + ev.encouragement + '</p>' +
+            '</div>' +
+            '<div class="fb-box">' +
+              '<div class="fb-label">' + (ev.hasMistake ? 'Sənin dediyin (düzəliş lazımdır):' : 'Sənin dediyin (düzgün!):') + '</div>' +
+              '<div class="fb-value" id="fbSpokenVal"></div>' +
+            '</div>';
+
+        if (ev.hasMistake) {
+          html +=
+            '<div class="fb-box fb-correction">' +
+              '<div class="fb-label">Düzgün variant:</div>' +
+              '<div class="fb-value" id="fbCorrVal"></div>' +
+            '</div>';
+        }
+
+        if (ev.tips.length) {
+          html += '<div class="fb-tips">';
+          ev.tips.forEach(function (t) {
+            html += '<div>💡 ' + t + '</div>';
+          });
+          html += '</div>';
+        }
+
+        html +=
+            '<div class="fb-actions">' +
+              '<button class="btn-outline" id="btnReplayFb" type="button">🔊 Yenidən dinlə</button>' +
+              '<button class="btn-outline" id="btnRetryStep" type="button" style="color:var(--coral);border-color:#FDBA74;">🔄 Yenidən cəhd et</button>' +
+            '</div>' +
+            '<button class="btn-green" id="btnNextStep" type="button">' +
+              (isLast ? 'Nəticəyə bax 🎉' : 'Növbəti sual →') +
+            '</button>' +
+          '</div>';
+
+        $('micSection').style.display = 'none';
+        var sec = $('feedbackSection');
+        sec.innerHTML = html;
+        sec.style.display = 'block';
+
+        $('fbSpokenVal').textContent = ev.spokenText ? '“' + ev.spokenText + '”' : 'Səs aydın eşidilmədi';
+        if (ev.hasMistake && $('fbCorrVal')) {
+          $('fbCorrVal').textContent = '“' + ev.correctedText + '”';
+        }
+
+        $('btnReplayFb').addEventListener('click', function () {
+          speakAz(buildFeedbackSpeech(ev), Math.max(0.7, LEVEL_META[state.topic.level].rate - 0.04));
+        });
+
+        $('btnRetryStep').addEventListener('click', function () {
+          stopSpeaking();
+          $('feedbackSection').style.display = 'none';
+          $('micSection').style.display = 'block';
+          updateMicUI();
+        });
+
+        $('btnNextStep').addEventListener('click', function () {
+          stopSpeaking();
+          if (state.stepIndex + 1 < state.topic.steps.length) {
+            state.stepIndex += 1;
+            renderCurrentStep();
+          } else {
+            renderSummary();
+            showScreen('screenSummary');
+          }
+        });
+      }
+
+      function renderSummary() {
+        var topic = state.topic;
+        var total = state.records.reduce(function (s, r) { return s + r.starsEarned; }, 0);
+        var max = topic.steps.length * 3;
+        var ratio = max > 0 ? total / max : 1;
+        var msg = ratio >= 0.8
+          ? 'Bugünkü məşq möhtəşəm keçdi! Sən çox gözəl danışdın və dinlədin!'
+          : ratio >= 0.5
+            ? 'Çox yaxşı iş gördün! Hər məşqdə səsin daha aydın və inamlı olur!'
+            : 'Cəhd etdiyin üçün afərin! Hər addım səni daha da güclü edir!';
+
+        $('summaryTopicName').textContent = topic.emoji + ' ' + topic.title;
+        $('summaryStars').textContent = '⭐ ' + total + ' / ' + max;
+        $('summaryMsg').textContent = msg;
+
+        var list = $('summaryList');
+        list.innerHTML = '';
+        state.records.forEach(function (item, idx) {
+          var div = document.createElement('div');
+          div.className = 'record-item';
+          var st = '';
+          for (var i = 0; i < item.starsEarned; i++) st += '⭐';
+          var badge = item.status === 'great' ? '✅ Düzgün' : item.status === 'good' ? '🟡 Kiçik düzəliş' : '❌ Səhv — yenidən məşq et';
+          div.innerHTML =
+            '<div class="record-q">' + (idx + 1) + '. ' + item.promptText + '</div>' +
+            '<div class="record-a"></div>' +
+            (item.status !== 'great' ? '<div class="record-corr" style="font-size:14px;font-weight:700;color:#C2410C;margin-top:3px;"></div>' : '') +
+            '<div class="record-s">' + badge + ' • ' + st + '</div>';
+          div.querySelector('.record-a').textContent = 'Sən: ' + (item.spokenText || '—');
+          var corrEl = div.querySelector('.record-corr');
+          if (corrEl) corrEl.textContent = 'Düzgün variant: ' + item.correctedText;
+          list.appendChild(div);
+        });
+
+        playChime(3);
+        speakAz('Təbriklər! ' + topic.title + ' mövzusunu tamamladın. ' + total + ' ulduz qazandın. ' + msg, LEVEL_META[topic.level].rate);
+      }
+
+      // Wire events
+      $('btnHomeBrand').addEventListener('click', function () { showScreen('screenHome'); });
+      $('btnBackToHome').addEventListener('click', function () { showScreen('screenHome'); });
+      $('btnBackToTopics').addEventListener('click', function () { showScreen('screenTopics'); });
+
+      $('btnListen').addEventListener('click', function () {
+        if (!state.topic) return;
+        speakAz(state.topic.steps[state.stepIndex].promptText, LEVEL_META[state.topic.level].rate);
+      });
+      $('btnListenSlow').addEventListener('click', function () {
+        if (!state.topic) return;
+        speakAz(state.topic.steps[state.stepIndex].promptText, Math.max(0.65, LEVEL_META[state.topic.level].rate - 0.1));
+      });
+
+      $('btnMic').addEventListener('click', handleMicClick);
+
+      $('typeForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var val = $('typeInput').value.trim();
+        if (!val) {
+          showError('Zəhmət olmasa cavabınızı yazın və ya mikrofona toxunub danışın.');
+          return;
+        }
+        showError('');
+        stopSpeaking();
+        handleEvaluatedAnswer(val, 2500);
+      });
+
+      $('btnReplayTopic').addEventListener('click', function () {
+        if (state.topic) startTopic(state.topic);
+      });
+      $('btnNewTopic').addEventListener('click', function () {
+        renderTopics();
+        showScreen('screenTopics');
+      });
+
+      $('btnMute').addEventListener('click', function () {
+        state.muted = !state.muted;
+        if (state.muted) stopSpeaking();
+        $('btnMute').textContent = state.muted ? '🔇' : '🔊';
+        showToast(state.muted ? 'Səs söndürüldü' : 'Səs açıldı');
+      });
+
+      $('btnSettings').addEventListener('click', function () {
+        $('inputSttKey').value = state.sttKey;
+        $('inputTtsKey').value = state.ttsKey;
+        $('settingsModal').classList.add('show');
+      });
+      $('btnCloseSettings').addEventListener('click', function () {
+        $('settingsModal').classList.remove('show');
+      });
+      $('btnSaveSettings').addEventListener('click', function () {
+        state.sttKey = $('inputSttKey').value.trim();
+        state.ttsKey = $('inputTtsKey').value.trim();
+        $('settingsModal').classList.remove('show');
+        updateVoiceStatusBadge();
+        showToast('API parametrləri bu sessiya üçün yeniləndi');
+      });
+
+      // Init
+      renderLevels();
+    })();
+  </script>
+</body>
+</html>
